@@ -25,7 +25,15 @@ gem install starkbank-ecdsa
 
 ### Curves
 
-We currently support `secp256k1` and `prime256v1` (P-256), but you can add more curves to the project. You just need to use the `EllipticCurve::Curve.add()` method.
+We currently support the following curves, each with the hash used when you do not pass one:
+
+| Curve | NIST name | Default hash |
+| ----- | --------- | ------------ |
+| `secp256k1` | | SHA-256 |
+| `prime256v1` | P-256 | SHA-256 |
+| `secp384r1` | P-384 | SHA-384 |
+
+You can add more curves to the project. You just need to use the `EllipticCurve::Curve.add()` method.
 
 ### Speed
 
@@ -35,7 +43,7 @@ We ran a test on Ruby 2.6.10 on a MAC Pro. The library was run 100 times and the
 | ------------------ |:-------------:| -------:|
 | starkbank-ecdsa    |     1.5ms     |  3.6ms  |
 
-Performance is driven by Jacobian coordinates, a branch-balanced Montgomery ladder for variable-base scalar multiplication, a precomputed affine table of powers-of-two multiples of the generator (`[G, 2G, 4G, ..., 2^n*G]`) combined with a width-2 NAF of the scalar to eliminate doublings during signing, a mixed affine+Jacobian addition fast path, curve-specific shortcuts in point doubling (A=0 for secp256k1, A=-3 for prime256v1), the secp256k1 GLV endomorphism to split 256-bit scalars into two ~128-bit halves for a 4-scalar simultaneous multi-exponentiation during verification, Shamir's trick with Joint Sparse Form as the fallback path for curves without an efficient endomorphism, and the extended Euclidean algorithm for modular inversion.
+Performance is driven by Jacobian coordinates, a branch-balanced Montgomery ladder for variable-base scalar multiplication, a precomputed affine table of powers-of-two multiples of the generator (`[G, 2G, 4G, ..., 2^n*G]`) combined with a width-2 NAF of the scalar to eliminate doublings during signing, a mixed affine+Jacobian addition fast path, curve-specific shortcuts in point doubling (A=0 for secp256k1, A=-3 for prime256v1 and secp384r1), the secp256k1 GLV endomorphism to split 256-bit scalars into two ~128-bit halves for a 4-scalar simultaneous multi-exponentiation during verification, Shamir's trick with Joint Sparse Form as the fallback path for curves without an efficient endomorphism, and the extended Euclidean algorithm for modular inversion.
 
 ### Sample Code
 
