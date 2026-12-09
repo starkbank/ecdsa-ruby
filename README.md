@@ -33,6 +33,8 @@ We currently support the following curves, each with the hash used when you do n
 | `prime256v1` | P-256 | SHA-256 |
 | `secp384r1` | P-384 | SHA-384 |
 
+When no hash is passed to `EllipticCurve::Ecdsa.sign()` or `EllipticCurve::Ecdsa.verify()`, the default hash of the key's curve is used; an explicit hash always wins. Pass it as a callable, for example `lambda { |x| Digest::SHA256.digest(x) }`.
+
 You can add more curves to the project. You just need to use the `EllipticCurve::Curve.add()` method.
 
 ### Speed
