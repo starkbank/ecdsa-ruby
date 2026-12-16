@@ -101,7 +101,7 @@ module EllipticCurve
             0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5,
             "prime256v1",
             [1, 2, 840, 10045, 3, 1, 7],
-            "p-256",
+            "P-256",
         )
 
         SECP384R1 = CurveFp.new(

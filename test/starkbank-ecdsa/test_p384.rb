@@ -148,6 +148,11 @@ describe "secp384r1 (P-384)" do
         expect(curve.nistName).must_equal "P-384"
     end
 
+    it 'test_nist_names' do
+        expect(EllipticCurve::Curve::P256.nistName).must_equal "P-256"
+        expect(EllipticCurve::Curve::P384.nistName).must_equal "P-384"
+    end
+
     it 'S20a keys the default hash on the OID, not the curve object' do
         # Not registered on purpose: registering would mutate the global registry.
         own = EllipticCurve::Curve::CurveFp.new(curve.a, curve.b, curve.p, curve.n, curve.g.x, curve.g.y, "secp384r1", [1, 3, 132, 0, 34])
