@@ -4,8 +4,8 @@ require 'digest'
 module EllipticCurve
     module Ecdsa
         def self.sign(message, privateKey, hashfunc=nil)
-            if hashfunc.nil? then hashfunc = lambda{ |x| Digest::SHA256.digest(x) } end
             curve = privateKey.curve
+            if hashfunc.nil? then hashfunc = _defaultHash(curve) end
             byteMessage = hashfunc.call(message)
             numberMessage = Utils::Binary.numberFromByteString(byteMessage, curve.nBitLength)
 
@@ -30,8 +30,8 @@ module EllipticCurve
         end
 
         def self.verify(message, signature, publicKey, hashfunc=nil)
-            if hashfunc.nil? then hashfunc = lambda{ |x| Digest::SHA256.digest(x) } end
             curve = publicKey.curve
+            if hashfunc.nil? then hashfunc = _defaultHash(curve) end
             byteMessage = hashfunc.call(message)
             numberMessage = Utils::Binary.numberFromByteString(byteMessage, curve.nBitLength)
 
@@ -58,5 +58,12 @@ module EllipticCurve
             end
             return v.x % curve.n == r
         end
+
+        # The hash follows the curve's security level: SHA-384 for secp384r1, SHA-256 otherwise.
+        def self._defaultHash(curve)
+            if curve.oid == Curve::SECP384R1.oid then return lambda{ |x| Digest::SHA384.digest(x) } end
+            return lambda{ |x| Digest::SHA256.digest(x) }
+        end
+        private_class_method :_defaultHash
     end
 end

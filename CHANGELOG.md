@@ -13,6 +13,12 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Added
+- secp384r1 (P-384) curve, signing and verifying with SHA-384 by default
+
+### Changed
+- A secp384r1 curve registered by the caller now signs and verifies with SHA-384 when no hash is given; pass SHA-256 explicitly to keep the previous default
+- nistName of the secp256r1 curve is now "P-256" (was "p-256"), matching the JWK crv value
 
 ## [2.1.0] - 2026-04-23
 ## Changed
